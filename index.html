@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tesa Deri | Ham Deri, Yarı Mamül & Deri Kimyasalları (Est. 1986)</title>
-    <meta name="description" content="Tesa Deri San. Tic. Ltd. Şti. 1986'dan beri ham deri, yarı mamül deri, deri kimyasalları, Awuko zımpara kağıdı ve Hardy tıraş bıçakları alanında global çözüm ortağınız.">
+    <title>Tesa Deri San. Tic. Ltd. Şti. | Ham Deri, Yarı Mamül &amp; Deri Kimyasalları (Since 1986)</title>
+    <meta name="description" content="Tesa Deri San. Tic. Ltd. Şti. 1986'dan beri ham deri, kromlu yarı mamül deri, Awuko zımpara kağıdı, Hardy tıraş bıçakları ve Dr. Eberle deri kimyasalları alanında global çözüm ortağınız.">
 
-    <!-- Google Fonts: Playfair Display (Başlıklar) & Plus Jakarta Sans (Metinler) -->
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/tesalogo.png">
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -14,18 +17,23 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Tailwind Özel Renk ve Font Yapılandırması -->
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Özel Tema Yapılandırması -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        espresso: '#1C1917',
-                        charcoal: '#292524',
-                        cognac: '#9A5B2C',
-                        saddle: '#C27D48',
-                        alabaster: '#FAF8F5',
-                        cream: '#F3EFEA',
+                        ivory: '#FAF8F5',
+                        stoneWarm: '#F3EFEA',
+                        espresso: '#181412',
+                        charcoal: '#211C19',
+                        cognac: '#B87D3B',
+                        cognacLight: '#D49E5A',
+                        tesaRed: '#C82834',
+                        tesaRedDark: '#A31F29',
                     },
                     fontFamily: {
                         serif: ['"Playfair Display"', 'Georgia', 'serif'],
@@ -37,179 +45,210 @@
     </script>
 
     <style>
-        /* Kaydırma animasyonları için geçiş sınıfları */
+        /* İnce özel kaydırma çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3EFEA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B87D3B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C82834;
+        }
+
+        /* Kaydırma animasyonları */
         .reveal {
             opacity: 0;
-            transform: translateY(24px);
+            transform: translateY(22px);
             transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
-        /* Özel ince kaydırma çubuğu */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF8F5;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #C27D48;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #9A5B2C;
+
+        /* Görsel yüklenemediğinde şık yer tutucu */
+        .img-fallback-box {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #211C19 0%, #181412 100%);
+            border: 1px dashed rgba(200, 155, 84, 0.4);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 1.5rem;
+            color: #D49E5A;
         }
     </style>
 </head>
-<body class="bg-alabaster text-espresso font-sans antialiased selection:bg-cognac selection:text-white overflow-x-hidden">
+<body class="bg-ivory text-stone-800 font-sans antialiased selection:bg-tesaRed selection:text-white overflow-x-hidden">
 
     <!-- ===================================================================== -->
-    <!-- 1. NAVİGASYON BARI (Sticky, Glassmorphism & Mobil Menü)               -->
+    <!-- 1. NAVİGASYON BARI (Açık Cam Efekti - Resmi Logo ile Tam Uyumlu)      -->
     <!-- ===================================================================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-espresso/90 backdrop-blur-md border-b border-white/10">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Marka Logosu -->
-                <a href="#anasayfa" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-saddle to-cognac flex items-center justify-center shadow-lg shadow-cognac/20 group-hover:scale-105 transition-transform">
-                        <span class="font-serif text-white font-bold text-xl tracking-wider">T</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">TESA DERİ</span>
-                        <span class="text-[10px] tracking-[0.25em] text-saddle font-semibold uppercase mt-1">EST. 1986</span>
-                    </div>
+                <!-- Resmi Marka Logosu -->
+                <a href="#anasayfa" class="flex items-center gap-3 group focus:outline-none">
+                    <img
+                        src="images/tesalogo.png"
+                        alt="Tesa Deri Since 1986 Logo"
+                        class="h-10 md:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <span class="hidden flex-col">
+                        <span class="font-serif text-2xl font-bold tracking-wider text-stone-800 leading-none">TESA DERİ</span>
+                        <span class="text-[10px] tracking-[0.25em] text-tesaRed font-bold uppercase mt-1">SINCE 1986</span>
+                    </span>
                 </a>
 
-                <!-- Masaüstü Menü Linkleri -->
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#anasayfa" class="text-sm font-medium text-stone-300 hover:text-white transition-colors">Anasayfa</a>
-                    <a href="#urunlerimiz" class="text-sm font-medium text-stone-300 hover:text-white transition-colors">Ürünlerimiz</a>
-                    <a href="#markalarimiz" class="text-sm font-medium text-stone-300 hover:text-white transition-colors">Markalarımız</a>
-                    <a href="#kalite-lojistik" class="text-sm font-medium text-stone-300 hover:text-white transition-colors">Kalite &amp; Lojistik</a>
-                    <a href="#iletisim" class="text-sm font-medium text-stone-300 hover:text-white transition-colors">İletişim</a>
+                <!-- Masaüstü Menü -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#anasayfa" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Anasayfa</a>
+                    <a href="#hakkimizda" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Hakkımızda</a>
+                    <a href="#urunlerimiz" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Ürünlerimiz</a>
+                    <a href="#markalarimiz" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Markalarımız</a>
+                    <a href="#lojistik" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Lojistik</a>
+                    <a href="#galeri" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Galeri</a>
+                    <a href="#iletisim" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">İletişim</a>
                 </nav>
 
-                <!-- Masaüstü Aksiyon Butonu -->
-                <div class="hidden md:flex items-center">
-                    <a href="#iletisim" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cognac hover:bg-saddle text-white text-sm font-semibold transition-all duration-200 shadow-md shadow-cognac/25 hover:-translate-y-0.5">
+                <!-- Masaüstü CTA Butonu -->
+                <div class="hidden lg:flex items-center">
+                    <a href="#iletisim" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tesaRed hover:bg-tesaRedDark text-white text-sm font-semibold transition-all duration-200 shadow-md shadow-tesaRed/20 hover:-translate-y-0.5">
                         <span>Teklif Al</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
 
                 <!-- Mobil Menü Butonu -->
-                <button id="mobile-menu-btn" aria-label="Menüyü Aç/Kapat" class="md:hidden p-2.5 rounded-lg text-stone-300 hover:text-white hover:bg-white/10 transition-colors">
-                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                <button id="mobile-menu-btn" aria-label="Menüyü Aç/Kapat" class="lg:hidden p-2.5 rounded-xl text-stone-700 hover:text-tesaRed hover:bg-stone-100 transition-colors">
+                    <i id="menu-icon-open" data-lucide="menu" class="w-6 h-6"></i>
+                    <i id="menu-icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobil Açılır Menü -->
-        <div id="mobile-menu" class="hidden md:hidden bg-espresso border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
-            <a href="#anasayfa" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-stone-200 hover:bg-white/5 hover:text-white">Anasayfa</a>
-            <a href="#urunlerimiz" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-stone-200 hover:bg-white/5 hover:text-white">Ürünlerimiz</a>
-            <a href="#markalarimiz" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-stone-200 hover:bg-white/5 hover:text-white">Markalarımız</a>
-            <a href="#kalite-lojistik" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-stone-200 hover:bg-white/5 hover:text-white">Kalite &amp; Lojistik</a>
-            <a href="#iletisim" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-stone-200 hover:bg-white/5 hover:text-white">İletişim</a>
-            <div class="pt-2">
-                <a href="#iletisim" class="mobile-link block w-full text-center px-5 py-3 rounded-lg bg-cognac hover:bg-saddle text-white font-semibold transition-colors">Teklif Al</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-6 space-y-1 shadow-xl">
+            <a href="#anasayfa" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Anasayfa</a>
+            <a href="#hakkimizda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Hakkımızda</a>
+            <a href="#urunlerimiz" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Ürünlerimiz</a>
+            <a href="#markalarimiz" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Markalarımız</a>
+            <a href="#lojistik" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Lojistik</a>
+            <a href="#galeri" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Galeri</a>
+            <a href="#iletisim" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">İletişim</a>
+            <div class="pt-3">
+                <a href="#iletisim" class="mobile-link block w-full text-center px-5 py-3.5 rounded-xl bg-tesaRed hover:bg-tesaRedDark text-white font-semibold transition-colors">Teklif Al</a>
             </div>
         </div>
     </header>
 
     <!-- ===================================================================== -->
-    <!-- 2. HERO BÖLÜMÜ                                                        -->
+    <!-- 2. HERO & HAKKIMIZDA BÖLÜMÜ                                           -->
     <!-- ===================================================================== -->
-    <section id="anasayfa" class="relative min-h-screen flex flex-col justify-between pt-28 pb-12 bg-espresso text-white overflow-hidden">
-        <!-- Arka Plan Görseli ve Gradyan Katmanı -->
-        <div class="absolute inset-0 z-0">
-            <!-- GÖRSEL DEĞİŞTİRME ALANI: Kendi tesaderi.com hero görselinizi (ör. images/hero-deri.jpg) aşağıdaki src kısmına ekleyebilirsiniz -->
-            <img
-                src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1920&q=80"
-                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1C1917/C27D48?text=Tesa+Deri+1986';"
-                alt="Tesa Deri Kaliteli Deri İşçiliği"
-                class="w-full h-full object-cover opacity-30 scale-105"
-            >
-            <div class="absolute inset-0 bg-gradient-to-b from-espresso/90 via-espresso/75 to-espresso"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/70 to-transparent"></div>
-        </div>
+    <section id="anasayfa" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-ivory via-stoneWarm/60 to-ivory">
+        <!-- Dekoratif Yumuşak Arka Plan Tonları -->
+        <div class="absolute top-16 right-0 w-[480px] h-[480px] bg-cognac/10 rounded-full blur-[110px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[380px] h-[380px] bg-tesaRed/5 rounded-full blur-[100px] pointer-events-none"></div>
 
-        <!-- Ana Hero İçeriği -->
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-12 lg:py-20">
-            <div class="max-w-3xl">
-                <!-- Üst Rozet -->
-                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-saddle/40 backdrop-blur-sm mb-8">
-                    <span class="w-2 h-2 rounded-full bg-saddle animate-pulse"></span>
-                    <span class="text-xs sm:text-sm font-medium tracking-wide text-stone-200">1986'dan Beri Sektörde Güven ve Kalite</span>
-                </div>
-
-                <!-- Ana Başlık -->
-                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.15] mb-6">
-                    <span class="text-saddle block text-2xl sm:text-3xl font-medium italic mb-2">Tesa Deri</span>
-                    Ham Deri, Yarı Mamül ve Deri Kimyasallarında Global Çözüm Ortağınız
-                </h1>
-
-                <!-- Alt Metin -->
-                <p class="text-base sm:text-lg text-stone-300 leading-relaxed mb-10 max-w-2xl font-light">
-                    Tesa Deri San. Tic. Ltd. Şti. yenilikçi, genç ve dinamik ekibi ile ham deri, yarı mamül deri ve deri kimyasalları sektöründe faaliyetini 1986 yılından bu yana sürdürmektedir.
-                </p>
-
-                <!-- Aksiyon Butonları -->
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#urunlerimiz" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-cognac hover:bg-saddle text-white font-semibold transition-all duration-200 shadow-lg shadow-cognac/30 hover:-translate-y-0.5">
-                        <span>Ürünlerimizi Keşfet</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </a>
-                    <a href="#iletisim" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/20 font-semibold transition-all duration-200 backdrop-blur-sm">
-                        <span>Bizimle İletişime Geçin</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Alt Metrik Çubuğu -->
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 sm:p-6 rounded-2xl bg-charcoal/80 backdrop-blur-md border border-white/10 shadow-2xl">
-                <div class="flex items-center gap-4 p-2">
-                    <div class="w-11 h-11 rounded-xl bg-cognac/20 border border-cognac/30 flex items-center justify-center text-saddle shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div id="hakkimizda" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Sol Kolon: Başlık & Kurumsal Metin -->
+                <div class="lg:col-span-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-stone-200 shadow-sm mb-7">
+                        <span class="w-2 h-2 rounded-full bg-tesaRed animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-stone-700">1986'dan Beri Global Deri &amp; Ekipman Tedarikçisi</span>
                     </div>
-                    <div>
-                        <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Köklü Miras</p>
-                        <p class="text-sm font-semibold text-white mt-0.5">1986'dan Beri Tecrübe</p>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl xl:text-[54px] font-bold text-espresso leading-[1.12] tracking-tight mb-6">
+                        1986'dan Beri Deri Sektöründe <span class="text-tesaRed italic font-medium">Güven</span> ve <span class="text-cognac">Kalite</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-8">
+                        <strong class="text-espresso font-semibold">Tesa Deri San. Tic. Ltd. Şti.</strong> yenilikçi, genç ve dinamik ekibi ile ham deri, yarı mamül deri ve deri kimyasalları sektöründe faaliyetini 1986 yılından bu yana sürdürmektedir.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                        <a href="#urunlerimiz" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-espresso hover:bg-charcoal text-white font-semibold transition-all duration-200 shadow-lg shadow-espresso/15 hover:-translate-y-0.5">
+                            <span>Ürünlerimizi Keşfet</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#iletisim" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-stone-50 text-espresso border border-stone-300 hover:border-tesaRed font-semibold transition-all duration-200">
+                            <span>İletişime Geç</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Kurumsal İstatistikler -->
+                    <div class="grid grid-cols-3 gap-4 pt-7 border-t border-stone-200/90">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-tesaRed">40+</p>
+                            <p class="text-xs text-stone-500 font-medium mt-1">Yıllık Sektör Tecrübesi</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Tek Yetkili</p>
+                            <p class="text-xs text-stone-500 font-medium mt-1">Awuko &amp; Hardy Türkiye</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cognac">Worldwide</p>
+                            <p class="text-xs text-stone-500 font-medium mt-1">Serbest Bölge Lojistiği</p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-4 p-2">
-                    <div class="w-11 h-11 rounded-xl bg-cognac/20 border border-cognac/30 flex items-center justify-center text-saddle shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                <!-- Sağ Kolon: Çift Görselli Vitrin -->
+                <div class="lg:col-span-6 relative">
+                    <!-- Ana Vitrin Görseli -->
+                    <div class="relative rounded-3xl overflow-hidden border border-stone-200 shadow-2xl bg-espresso aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] max-h-[550px] w-full group cursor-pointer"
+                         onclick="openLightbox('images/tesa (15).jpg', 'Tesa Deri Kalite Kontrol ve Deri İşçiliği')">
+                        <img
+                            src="images/tesa (15).jpg"
+                            alt="Tesa Deri Kalite Kontrol ve Deri İşçiliği"
+                            onerror="handleImgError(this)"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="img-fallback-box">
+                            <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                            <span class="text-xs font-mono text-white/80">images/tesa (15).jpg</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between pointer-events-none">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-widest text-cognacLight font-semibold">Kalite &amp; İşçilik</span>
+                                <p class="text-sm font-medium text-white">Uzman Kalite Kontrol Süreçleri</p>
+                            </div>
+                            <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white">
+                                <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                            </span>
+                        </div>
                     </div>
-                    <div>
-                        <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Resmi Distribütör</p>
-                        <p class="text-sm font-semibold text-white mt-0.5">Türkiye Tek Yetkili (Awuko &amp; Hardy)</p>
-                    </div>
-                </div>
 
-                <div class="flex items-center gap-4 p-2">
-                    <div class="w-11 h-11 rounded-xl bg-cognac/20 border border-cognac/30 flex items-center justify-center text-saddle shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    </div>
-                    <div>
-                        <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Stratejik Konum</p>
-                        <p class="text-sm font-semibold text-white mt-0.5">İzmir Menemen Serbest Bölge Deposu</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-4 p-2">
-                    <div class="w-11 h-11 rounded-xl bg-cognac/20 border border-cognac/30 flex items-center justify-center text-saddle shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <div>
-                        <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Global Lojistik</p>
-                        <p class="text-sm font-semibold text-white mt-0.5">Tüm Dünya'ya Teslimat</p>
+                    <!-- Yüzen Detay Kartı -->
+                    <div class="hidden sm:block absolute -bottom-7 -left-7 w-56 rounded-2xl overflow-hidden border-2 border-white shadow-2xl bg-white cursor-pointer group"
+                         onclick="openLightbox('images/tesa (1).jpg', 'Kromlu &amp; Yarı Mamül Deri (Wet-Blue)')">
+                        <div class="aspect-[4/3] w-full overflow-hidden bg-espresso">
+                            <img
+                                src="images/tesa (1).jpg"
+                                alt="Kromlu ve Yarı Mamül Deri"
+                                onerror="handleImgError(this)"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="img-fallback-box">
+                                <i data-lucide="image" class="w-6 h-6 mb-1 opacity-80"></i>
+                                <span class="text-[10px] font-mono text-white/80">images/tesa (1).jpg</span>
+                            </div>
+                        </div>
+                        <div class="p-3.5 bg-white">
+                            <p class="text-xs font-bold text-tesaRed">Wet-Blue &amp; Yarı Mamül</p>
+                            <p class="text-[11px] text-stone-500 mt-0.5">Yüksek Standartlı Tedarik</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -217,136 +256,250 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 3. ÜRÜNLERİMİZ BÖLÜMÜ (İnteraktif Kartlar + Detay Modalı)             -->
+    <!-- 3. MARKALARIMIZ / DİSTRİBÜTÖRLÜK ŞERİDİ (Koyu Espresso Kontrast)      -->
     <!-- ===================================================================== -->
-    <section id="urunlerimiz" class="py-24 bg-alabaster">
+    <section id="markalarimiz" class="py-18 py-20 bg-espresso text-white border-y border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Bölüm Başlığı -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs font-bold tracking-[0.25em] text-cognacLight uppercase">Global İş Ortaklarımız</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">
+                    Distribütörü Olduğumuz Markalar
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                <div class="p-7 rounded-2xl bg-charcoal border border-white/10 hover:border-tesaRed/70 transition-all group">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-tesaRed/20 text-tesaRed text-[11px] font-bold tracking-wider uppercase">İngiltere • Tek Yetkili</span>
+                    <h3 class="font-serif text-2xl font-bold text-white mt-3 mb-2 group-hover:text-cognacLight transition-colors">HARDY</h3>
+                    <p class="text-xs text-stone-300 leading-relaxed">İngiliz devi Hardy firmasının Türkiye'deki tek yetkili distribütörü.</p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-charcoal border border-white/10 hover:border-tesaRed/70 transition-all group">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-tesaRed/20 text-tesaRed text-[11px] font-bold tracking-wider uppercase">Almanya • Tek Yetkili</span>
+                    <h3 class="font-serif text-2xl font-bold text-white mt-3 mb-2 group-hover:text-cognacLight transition-colors">AWUKO</h3>
+                    <p class="text-xs text-stone-300 leading-relaxed">Alman devi Awuko zımpara kağıtlarının Türkiye'deki tek yetkili satıcısı.</p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-charcoal border border-white/10 hover:border-cognac/70 transition-all group">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-cognac/20 text-cognacLight text-[11px] font-bold tracking-wider uppercase">Deri Kimyasalları</span>
+                    <h3 class="font-serif text-2xl font-bold text-white mt-3 mb-2 group-hover:text-cognacLight transition-colors">DR. EBERLE</h3>
+                    <p class="text-xs text-stone-300 leading-relaxed">Tabaklama, yağlama ve finisaj süreçlerinde güvenilir Alman kimyasalları.</p>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-charcoal border border-white/10 hover:border-cognac/70 transition-all group">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-cognac/20 text-cognacLight text-[11px] font-bold tracking-wider uppercase">Profesyonel Seri</span>
+                    <h3 class="font-serif text-2xl font-bold text-white mt-3 mb-2 group-hover:text-cognacLight transition-colors">DERİ DOLAP BOYALARI</h3>
+                    <p class="text-xs text-stone-300 leading-relaxed">Yüksek renk haslığı ve homojen nüfuziyet sağlayan endüstriyel boyalar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. ÜRÜNLERİMİZ BÖLÜMÜ (6 Kartlık 3x2 Responsive Izgara + Lightbox)    -->
+    <!-- ===================================================================== -->
+    <section id="urunlerimiz" class="py-24 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <span class="text-xs font-bold tracking-[0.2em] text-cognac uppercase">Ürün Portföyümüz</span>
+                <span class="text-xs font-bold tracking-[0.25em] text-tesaRed uppercase">Ürün Portföyümüz</span>
                 <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso mt-3 mb-5">
                     Endüstriyel Deri &amp; Ekipman Çözümleri
                 </h2>
                 <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
-                    Dünyanın önde gelen tedarikçilerinden özenle seçilen ham deri, zımpara teknolojileri, tıraş bıçakları ve deri kimyasalları ile üretiminize değer katıyoruz.
+                    Ham deriden ileri teknoloji zımpara ve bıçak sistemlerine kadar tüm üretim ihtiyaçlarınız için tek yetkili ve güvenilir tedarik zinciri.
                 </p>
             </div>
 
-            <!-- Ürün Kartları Izgarası -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                 <!-- Kart 1: Ham Deri -->
-                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-saddle/40 transition-all duration-300 flex flex-col">
-                    <div class="relative h-64 overflow-hidden bg-espresso">
-                        <!-- GÖRSEL DEĞİŞTİRME ALANI: tesaderi.com Ham Deri görseli (ör. images/ham-deri.jpg) -->
+                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/90 hover:border-tesaRed/50 transition-all duration-300 flex flex-col shadow-sm hover:shadow-xl">
+                    <div class="relative h-64 overflow-hidden bg-espresso cursor-pointer"
+                         onclick="openLightbox('images/tesa (3).jpg', 'Ham Deri — Ham, Pikle ve Kromlu Deriler')">
                         <img
-                            src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80"
-                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/292524/C27D48?text=Ham+Deri';"
-                            alt="Ham Deri, Pikle ve Kromlu Deri"
+                            src="images/tesa (3).jpg"
+                            alt="Ham Deri"
+                            onerror="handleImgError(this)"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent"></div>
-                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/80 backdrop-blur-sm text-xs font-semibold text-stone-200 border border-white/10">
-                            Ham, Pikle &amp; Kromlu
+                        <div class="img-fallback-box">
+                            <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                            <span class="text-xs font-mono text-white/80">images/tesa (3).jpg</span>
+                        </div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-md text-xs font-semibold text-white">
+                            Ham &amp; Pikle Deri
                         </span>
                     </div>
-                    <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                    <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-espresso mb-3 group-hover:text-cognac transition-colors">Ham Deri</h3>
-                            <p class="text-stone-600 leading-relaxed mb-6">
-                                En kaliteli ham, pikle ve kromlu derileri değerli müşterilerimize ulaştırıyor, kaliteyi ülkemizle tanıştırıyoruz.
+                            <h3 class="font-serif text-xl font-bold text-espresso mb-2.5 group-hover:text-tesaRed transition-colors">Ham Deri</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                                En kaliteli ham, pikle ve kromlu derileri dünyadan özenle seçerek ülkemizle buluşturuyoruz.
                             </p>
                         </div>
-                        <button onclick="openProductModal('ham-deri')" class="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-cream hover:bg-cognac text-espresso hover:text-white font-semibold text-sm transition-all duration-200 group/btn">
-                            <span>Detayları İncele</span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <button onclick="prefillInquiry('Ham Deri')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tesaRed hover:text-espresso transition-colors">
+                            <span>Teklif İste</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
                 </article>
 
-                <!-- Kart 2: Awuko Zımpara Kağıdı -->
-                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-saddle/40 transition-all duration-300 flex flex-col">
-                    <div class="relative h-64 overflow-hidden bg-espresso">
-                        <!-- GÖRSEL DEĞİŞTİRME ALANI: tesaderi.com Awuko Zımpara Kağıdı görseli (ör. images/awuko.jpg) -->
+                <!-- Kart 2: Kromlu & Yarı Mamül Deri -->
+                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/90 hover:border-tesaRed/50 transition-all duration-300 flex flex-col shadow-sm hover:shadow-xl">
+                    <div class="relative h-64 overflow-hidden bg-espresso cursor-pointer"
+                         onclick="openLightbox('images/tesa (1).jpg', 'Kromlu &amp; Yarı Mamül Deri (Wet-Blue)')">
                         <img
-                            src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80"
-                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/292524/C27D48?text=Awuko+Zimpara';"
+                            src="images/tesa (1).jpg"
+                            alt="Kromlu ve Yarı Mamül Deri"
+                            onerror="handleImgError(this)"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="img-fallback-box">
+                            <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                            <span class="text-xs font-mono text-white/80">images/tesa (1).jpg</span>
+                        </div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-md text-xs font-semibold text-white">
+                            Wet-Blue
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-espresso mb-2.5 group-hover:text-tesaRed transition-colors">Kromlu &amp; Yarı Mamül Deri</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                                Yüksek standartlarda işlenmiş kromlu (wet-blue) ve yarı mamül derilerle kesintisiz tedarik.
+                            </p>
+                        </div>
+                        <button onclick="prefillInquiry('Kromlu & Yarı Mamül Deri')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tesaRed hover:text-espresso transition-colors">
+                            <span>Teklif İste</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Kart 3: Awuko Zımpara Kağıdı -->
+                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/90 hover:border-tesaRed/50 transition-all duration-300 flex flex-col shadow-sm hover:shadow-xl">
+                    <div class="relative h-64 overflow-hidden bg-espresso cursor-pointer"
+                         onclick="openLightbox('images/tesa (7).webp', 'Awuko Zımpara Kağıdı — Alman Devi Türkiye Tek Yetkili Distribütörü')">
+                        <img
+                            src="images/tesa (7).webp"
                             alt="Awuko Zımpara Kağıdı"
+                            onerror="handleImgError(this)"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent"></div>
-                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-cognac text-xs font-semibold text-white shadow-md">
-                            Alman Devi • Tek Yetkili Satıcı
+                        <div class="img-fallback-box">
+                            <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                            <span class="text-xs font-mono text-white/80">images/tesa (7).webp</span>
+                        </div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-tesaRed text-xs font-bold text-white shadow-md">
+                            Almanya • Tek Yetkili
                         </span>
                     </div>
-                    <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                    <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-espresso mb-3 group-hover:text-cognac transition-colors">Awuko Zımpara Kağıdı</h3>
-                            <p class="text-stone-600 leading-relaxed mb-6">
-                                Tesa Deri, Alman devi Awuko firmasının Türkiye'de bulunan tek satıcısıdır. Resmi distribütörlüğünü elinde bulundurmaktadır.
+                            <h3 class="font-serif text-xl font-bold text-espresso mb-2.5 group-hover:text-tesaRed transition-colors">Awuko Zımpara Kağıdı</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                                Alman devi Awuko firmasının Türkiye'deki tek yetkili distribütörü. Tüm kum kalınlıklarında rulo zımpara çözümleri.
                             </p>
                         </div>
-                        <button onclick="openProductModal('awuko')" class="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-cream hover:bg-cognac text-espresso hover:text-white font-semibold text-sm transition-all duration-200 group/btn">
-                            <span>Awuko Ürünleri</span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <button onclick="prefillInquiry('Awuko Zımpara Kağıdı')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tesaRed hover:text-espresso transition-colors">
+                            <span>Teklif İste</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
                 </article>
 
-                <!-- Kart 3: Hardy Tıraş Bıçakları -->
-                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-saddle/40 transition-all duration-300 flex flex-col">
-                    <div class="relative h-64 overflow-hidden bg-espresso">
-                        <!-- GÖRSEL DEĞİŞTİRME ALANI: tesaderi.com Hardy Tıraş Bıçakları görseli (ör. images/hardy.jpg) -->
+                <!-- Kart 4: Hardy Tıraş Bıçakları -->
+                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/90 hover:border-tesaRed/50 transition-all duration-300 flex flex-col shadow-sm hover:shadow-xl">
+                    <div class="relative h-64 overflow-hidden bg-espresso cursor-pointer"
+                         onclick="openLightbox('images/tesa (9).webp', 'Hardy Tıraş Bıçakları — İngiliz Devi Türkiye Tek Yetkili Distribütörü')">
                         <img
-                            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80"
-                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/292524/C27D48?text=Hardy+Tiras+Bicaklari';"
+                            src="images/tesa (9).webp"
                             alt="Hardy Tıraş Bıçakları"
+                            onerror="handleImgError(this)"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent"></div>
-                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-cognac text-xs font-semibold text-white shadow-md">
-                            İngiliz Devi • Tek Yetkili Satıcı
+                        <div class="img-fallback-box">
+                            <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                            <span class="text-xs font-mono text-white/80">images/tesa (9).webp</span>
+                        </div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-tesaRed text-xs font-bold text-white shadow-md">
+                            İngiltere • Tek Yetkili
                         </span>
                     </div>
-                    <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                    <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-espresso mb-3 group-hover:text-cognac transition-colors">Hardy Tıraş Bıçakları</h3>
-                            <p class="text-stone-600 leading-relaxed mb-6">
-                                Tesa Deri, İngiliz devi Hardy firmasının Türkiye'de bulunan tek satıcısıdır. Resmi distribütörlüğünü elinde bulundurmaktadır.
+                            <h3 class="font-serif text-xl font-bold text-espresso mb-2.5 group-hover:text-tesaRed transition-colors">Hardy Tıraş Bıçakları</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                                İngiliz devi Hardy firmasının Türkiye'deki tek yetkili distribütörü. Uzun ömürlü, hassas endüstriyel tıraş bıçakları.
                             </p>
                         </div>
-                        <button onclick="openProductModal('hardy')" class="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-cream hover:bg-cognac text-espresso hover:text-white font-semibold text-sm transition-all duration-200 group/btn">
-                            <span>Hardy Ürünleri</span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <button onclick="prefillInquiry('Hardy Tıraş Bıçakları')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tesaRed hover:text-espresso transition-colors">
+                            <span>Teklif İste</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
                 </article>
 
-                <!-- Kart 4: Dr. Eberle & Deri Dolap Boyaları -->
-                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-saddle/40 transition-all duration-300 flex flex-col">
-                    <div class="relative h-64 overflow-hidden bg-espresso">
-                        <!-- GÖRSEL DEĞİŞTİRME ALANI: tesaderi.com Dr. Eberle & Deri Dolap Boyaları görseli (ör. images/kimyasal.jpg) -->
+                <!-- Kart 5: Dr. Eberle & Deri Dolap Boyaları -->
+                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/90 hover:border-tesaRed/50 transition-all duration-300 flex flex-col shadow-sm hover:shadow-xl">
+                    <div class="relative h-64 overflow-hidden bg-espresso cursor-pointer"
+                         onclick="openLightbox('images/tesa (5).webp', 'Dr. Eberle Kimyasallar &amp; Deri Dolap Boyaları')">
                         <img
-                            src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80"
-                            onerror="this.onerror=null;this.src='https://placehold.co/900x600/292524/C27D48?text=Dr.+Eberle+%26+Boyalar';"
-                            alt="Dr. Eberle ve Deri Dolap Boyaları"
+                            src="images/tesa (5).webp"
+                            alt="Dr. Eberle Deri Kimyasalları ve Dolap Boyaları"
+                            onerror="handleImgError(this)"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent"></div>
-                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/80 backdrop-blur-sm text-xs font-semibold text-stone-200 border border-white/10">
-                            Kimyasal &amp; Boya Çözümleri
+                        <div class="img-fallback-box">
+                            <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                            <span class="text-xs font-mono text-white/80">images/tesa (5).webp</span>
+                        </div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-md text-xs font-semibold text-white">
+                            Kimyasal &amp; Boya
                         </span>
                     </div>
-                    <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                    <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-espresso mb-3 group-hover:text-cognac transition-colors">Dr. Eberle &amp; Deri Dolap Boyaları</h3>
-                            <p class="text-stone-600 leading-relaxed mb-6">
-                                Deri işleme süreçleriniz için yüksek performanslı deri kimyasalları ve profesyonel deri dolap boyaları.
+                            <h3 class="font-serif text-xl font-bold text-espresso mb-2.5 group-hover:text-tesaRed transition-colors">Dr. Eberle &amp; Deri Dolap Boyaları</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                                Dr. Eberle kalitesiyle deri işleme kimyasalları, yağlama ürünleri ve yüksek performanslı deri dolap boyaları.
                             </p>
                         </div>
-                        <button onclick="openProductModal('kimyasal')" class="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-cream hover:bg-cognac text-espresso hover:text-white font-semibold text-sm transition-all duration-200 group/btn">
-                            <span>Detayları İncele</span>
-                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <button onclick="prefillInquiry('Dr. Eberle & Deri Dolap Boyaları')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tesaRed hover:text-espresso transition-colors">
+                            <span>Teklif İste</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Kart 6: Endüstriyel Şerit Bıçaklar -->
+                <article class="reveal group bg-white rounded-2xl overflow-hidden border border-stone-200/90 hover:border-tesaRed/50 transition-all duration-300 flex flex-col shadow-sm hover:shadow-xl">
+                    <div class="relative h-64 overflow-hidden bg-white p-4 flex items-center justify-center cursor-pointer border-b border-stone-100"
+                         onclick="openLightbox('images/tesa (4).webp', 'Endüstriyel Yarma &amp; Şerit Bıçaklar')">
+                        <img
+                            src="images/tesa (4).webp"
+                            alt="Endüstriyel Şerit Bıçaklar"
+                            onerror="handleImgError(this)"
+                            class="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="img-fallback-box rounded-xl">
+                            <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                            <span class="text-xs font-mono text-white/80">images/tesa (4).webp</span>
+                        </div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso text-xs font-semibold text-white">
+                            Yarma &amp; Şerit Bıçak
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-espresso mb-2.5 group-hover:text-tesaRed transition-colors">Endüstriyel Şerit Bıçaklar</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                                Deri yarma makineleri için yüksek mukavemetli, hassas kesim sağlayan endüstriyel şerit bıçaklar.
+                            </p>
+                        </div>
+                        <button onclick="prefillInquiry('Endüstriyel Şerit Bıçaklar')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tesaRed hover:text-espresso transition-colors">
+                            <span>Teklif İste</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
                 </article>
@@ -356,160 +509,66 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 4. MARKALARIMIZ BÖLÜMÜ (Distribütörü Olduğumuz Firmalar)              -->
+    <!-- 5. KALİTEMİZ & NEDEN TESA DERİ (3 Sütunlu Güvence Kartları)           -->
     <!-- ===================================================================== -->
-    <section id="markalarimiz" class="py-24 bg-espresso text-white relative overflow-hidden">
-        <!-- İnce Dekoratif Arka Plan Işığı -->
-        <div class="absolute top-0 right-0 w-96 h-96 bg-cognac/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <span class="text-xs font-bold tracking-[0.2em] text-saddle uppercase">Global İş Ortaklarımız</span>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 mb-5">
-                    Distribütörü Olduğumuz Firmalar
-                </h2>
-                <p class="text-stone-400 text-base sm:text-lg">
-                    Sektörün dünya çapındaki lider markalarını resmi distribütör güvencesiyle Türkiye ve dünya pazarına sunuyoruz.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
-                <!-- Marka 1: AWUKO -->
-                <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-saddle/60 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <span class="inline-block text-[11px] font-semibold tracking-widest uppercase text-saddle mb-3">Almanya</span>
-                        <h3 class="font-serif text-2xl font-bold tracking-wider text-white mb-2 group-hover:text-saddle transition-colors">AWUKO</h3>
-                        <p class="text-sm text-stone-400 leading-relaxed">Zımpara Teknolojileri • Türkiye Tek Yetkili Distribütörü</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-stone-400">
-                        <span>Resmi Temsilcilik</span>
-                        <span class="w-2 h-2 rounded-full bg-saddle"></span>
-                    </div>
-                </div>
-
-                <!-- Marka 2: HARDY -->
-                <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-saddle/60 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <span class="inline-block text-[11px] font-semibold tracking-widest uppercase text-saddle mb-3">İngiltere</span>
-                        <h3 class="font-serif text-2xl font-bold tracking-wider text-white mb-2 group-hover:text-saddle transition-colors">HARDY</h3>
-                        <p class="text-sm text-stone-400 leading-relaxed">Tıraş Bıçakları • Türkiye Tek Yetkili Distribütörü</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-stone-400">
-                        <span>Resmi Temsilcilik</span>
-                        <span class="w-2 h-2 rounded-full bg-saddle"></span>
-                    </div>
-                </div>
-
-                <!-- Marka 3: DR. EBERLE -->
-                <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-saddle/60 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <span class="inline-block text-[11px] font-semibold tracking-widest uppercase text-saddle mb-3">Avrupa Kalitesi</span>
-                        <h3 class="font-serif text-2xl font-bold tracking-wider text-white mb-2 group-hover:text-saddle transition-colors">DR. EBERLE</h3>
-                        <p class="text-sm text-stone-400 leading-relaxed">Yüksek Performanslı Endüstriyel Deri Kimyasalları</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-stone-400">
-                        <span>Yetkili Tedarikçi</span>
-                        <span class="w-2 h-2 rounded-full bg-saddle"></span>
-                    </div>
-                </div>
-
-                <!-- Marka 4: DERİ DOLAP BOYALARI -->
-                <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-saddle/60 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <span class="inline-block text-[11px] font-semibold tracking-widest uppercase text-saddle mb-3">Profesyonel Seri</span>
-                        <h3 class="font-serif text-2xl font-bold tracking-wider text-white mb-2 group-hover:text-saddle transition-colors">DERİ DOLAP BOYALARI</h3>
-                        <p class="text-sm text-stone-400 leading-relaxed">Boya &amp; Kimyasal Çözümler, Renk Haslığı Garantisi</p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-stone-400">
-                        <span>Stoktan Teslim</span>
-                        <span class="w-2 h-2 rounded-full bg-saddle"></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 5. KALİTEMİZ & LOJİSTİK BÖLÜMÜ                                        -->
-    <!-- ===================================================================== -->
-    <section id="kalite-lojistik" class="py-24 bg-cream">
+    <section class="py-20 bg-stoneWarm border-y border-stone-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <span class="text-xs font-bold tracking-[0.2em] text-cognac uppercase">Kalitemiz &amp; Lojistik Gücümüz</span>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso mt-3 mb-5">
-                    Dünyadan Türkiye'ye, Türkiye'den Dünyaya
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold tracking-[0.25em] text-tesaRed uppercase">Neden Tesa Deri?</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                    Kalitemiz &amp; Hizmet Standartlarımız
                 </h2>
-                <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
-                    Tesa Deri tüm dünyadan en kaliteli deri ürünlerini ülkemize ithal etmektedir.
-                </p>
             </div>
 
-            <!-- 3 Özellik Kartı -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14 reveal">
-                <!-- Özellik 1: Worldwide -->
-                <div class="bg-white p-8 rounded-2xl border border-stone-200/80 shadow-sm hover:shadow-lg transition-shadow">
-                    <div class="w-14 h-14 rounded-2xl bg-cognac/10 text-cognac flex items-center justify-center mb-6">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-espresso mb-3">Tüm Dünya'ya Teslimat (Worldwide)</h3>
-                    <p class="text-stone-600 text-sm leading-relaxed">
-                        İzmir Menemen Serbest Bölgesi'nde bulunan depomuzdan tüm dünyaya hızlı ve güvenli teslimat.
-                    </p>
-                </div>
-
-                <!-- Özellik 2: Kalite -->
-                <div class="bg-white p-8 rounded-2xl border border-stone-200/80 shadow-sm hover:shadow-lg transition-shadow">
-                    <div class="w-14 h-14 rounded-2xl bg-cognac/10 text-cognac flex items-center justify-center mb-6">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 13l4 4L19 7"/></svg>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-espresso mb-3">Kalite</h3>
-                    <p class="text-stone-600 text-sm leading-relaxed">
-                        Tüm deri ve üretim ekipmanları uzman ekibimiz tarafından özenle seçilir ve siz değerli müşterilerimize ulaştırılır.
-                    </p>
-                </div>
-
-                <!-- Özellik 3: Güven -->
-                <div class="bg-white p-8 rounded-2xl border border-stone-200/80 shadow-sm hover:shadow-lg transition-shadow">
-                    <div class="w-14 h-14 rounded-2xl bg-cognac/10 text-cognac flex items-center justify-center mb-6">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-espresso mb-3">Güven</h3>
-                    <p class="text-stone-600 text-sm leading-relaxed">
-                        Tesa Deri Sanayi Ticaret Limited Şirketi üretimi ve satışını yaptığı tüm ürünlerin garantisini sunar. Nakliye poliçelerine özen gösterir.
-                    </p>
-                </div>
-            </div>
-
-            <!-- İzmir Menemen Serbest Bölge Deposu Vurgu Bandı -->
-            <div class="reveal rounded-3xl bg-espresso text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-                <div class="absolute inset-0 opacity-20">
-                    <!-- GÖRSEL DEĞİŞTİRME ALANI: Depo / Lojistik arka plan görseli -->
-                    <img
-                        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80"
-                        onerror="this.onerror=null;this.src='https://placehold.co/1400x500/1C1917/C27D48?text=Serbest+Bolge+Deposu';"
-                        alt="İzmir Menemen Serbest Bölge Deposu"
-                        class="w-full h-full object-cover"
-                    >
-                </div>
-                <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-                    <div class="max-w-2xl">
-                        <span class="inline-block px-3 py-1 rounded-full bg-cognac/30 border border-saddle/40 text-saddle text-xs font-semibold uppercase tracking-wider mb-4">
-                            Lojistik Merkezi
-                        </span>
-                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3">
-                            İzmir Menemen Serbest Bölge Depomuz
-                        </h3>
-                        <p class="text-stone-300 text-sm sm:text-base leading-relaxed mb-4">
-                            Serbest bölge avantajı ile gümrük süreçlerinde hız, geniş stok kapasitesi ve sigortalı uluslararası sevkiyat imkanı sunuyoruz.
-                        </p>
-                        <p class="text-xs sm:text-sm text-stone-400 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-saddle shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            <span>İzmir Serbest Bölge Akasya Sok. No:1 Menemen - İzmir / Türkiye</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+                <!-- Sütun 1: Worldwide -->
+                <div class="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-tesaRed/10 text-tesaRed flex items-center justify-center mb-5">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-3">Tüm Dünya'ya Teslimat (Worldwide)</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed mb-6">
+                            İzmir Menemen Serbest Bölge depomuzdan hem yurt içine hem de dünyanın dört bir yanına hızlı ve güvenli sevkiyat sağlıyoruz.
                         </p>
                     </div>
-                    <a href="#iletisim" onclick="prefillInquiry('Genel Sipariş / Serbest Bölge Teslimat')" class="shrink-0 inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-cognac hover:bg-saddle text-white font-semibold transition-all duration-200 shadow-lg shadow-cognac/30 hover:-translate-y-0.5">
+                    <a href="#iletisim" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tesaRed hover:text-espresso transition-colors">
                         <span>Sipariş Ver</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <!-- Sütun 2: Kalite -->
+                <div class="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-cognac/15 text-cognac flex items-center justify-center mb-5">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-3">Kalite</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed mb-6">
+                            Tüm ham deri, yarı mamül ve endüstriyel ekipmanlarımız uzman ekibimiz tarafından uluslararası standartlara göre titizlikle seçilir.
+                        </p>
+                    </div>
+                    <a href="#iletisim" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tesaRed hover:text-espresso transition-colors">
+                        <span>Sipariş Ver</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <!-- Sütun 3: Güven -->
+                <div class="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-espresso/10 text-espresso flex items-center justify-center mb-5">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-3">Güven</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed mb-6">
+                            Tesa Deri San. Tic. Ltd. Şti. satışını yaptığı tüm ürünlerin garantisini sunar ve sigortalı nakliye süreçlerine azami özen gösterir.
+                        </p>
+                    </div>
+                    <a href="#iletisim" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tesaRed hover:text-espresso transition-colors">
+                        <span>Sipariş Ver</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                 </div>
             </div>
@@ -517,115 +576,251 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 6. İLETİŞİM BÖLÜMÜ                                                    -->
+    <!-- 6. İZMİR MENEMEN SERBEST BÖLGE DEPOMUZ & LOJİSTİK                     -->
     <!-- ===================================================================== -->
-    <section id="iletisim" class="py-24 bg-alabaster">
+    <section id="lojistik" class="py-24 bg-espresso text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                <!-- Sol: Depo & Konteyner Yükleme Görseli -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-charcoal aspect-[4/3] cursor-pointer group"
+                         onclick="openLightbox('images/tesa (2).jpg', 'İzmir Menemen Serbest Bölge Depo ve Konteyner Yükleme Operasyonu')">
+                        <img
+                            src="images/tesa (2).jpg"
+                            alt="İzmir Menemen Serbest Bölge Deposu"
+                            onerror="handleImgError(this)"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="img-fallback-box">
+                            <i data-lucide="image" class="w-10 h-10 mb-2 opacity-80"></i>
+                            <span class="text-xs font-mono text-white/80">images/tesa (2).jpg</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between pointer-events-none">
+                            <span class="px-3.5 py-1.5 rounded-full bg-tesaRed text-xs font-semibold text-white shadow-lg">
+                                İzmir Menemen Serbest Bölgesi
+                            </span>
+                            <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-white">
+                                <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ: Lojistik Detayları -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold tracking-[0.25em] text-cognacLight uppercase">Lojistik &amp; İhracat Üssü</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
+                            İzmir Menemen Serbest Bölge Depomuzdan Dünyaya
+                        </h2>
+                        <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+                            İzmir Serbest Bölgesi'ndeki stratejik depomuz, gümrük süreçlerinde hız, geniş stok kapasitesi ve uluslararası limanlara doğrudan erişim avantajı sunarak siparişlerinizi zamanında teslim etmemizi sağlar.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-5 rounded-2xl bg-charcoal border border-white/10">
+                            <i data-lucide="ship" class="w-6 h-6 text-cognacLight mb-3"></i>
+                            <h3 class="font-semibold text-white text-sm mb-1">Konteyner &amp; Parsiyel Sevkiyat</h3>
+                            <p class="text-xs text-stone-400">Tüm dünya limanlarına planlı ve sigortalı lojistik operasyonları.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-charcoal border border-white/10">
+                            <i data-lucide="package-check" class="w-6 h-6 text-cognacLight mb-3"></i>
+                            <h3 class="font-semibold text-white text-sm mb-1">Stoktan Hızlı Teslim</h3>
+                            <p class="text-xs text-stone-400">Ham deri, zımpara, bıçak ve kimyasallarda kesintisiz stok gücü.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. GALERİ & LIGHTBOX (6 Karelik İnteraktif Galeri)                    -->
+    <!-- ===================================================================== -->
+    <section id="galeri" class="py-24 bg-ivory border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold tracking-[0.25em] text-tesaRed uppercase">Yakından İnceleyin</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2 mb-4">
+                    Üretim, Stok &amp; Operasyon Galerisi
+                </h2>
+                <p class="text-stone-600 text-sm sm:text-base">
+                    Fotoğraflara tıklayarak tam ekran boyutunda inceleyebilirsiniz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Galeri 1 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-espresso aspect-[4/3] cursor-pointer shadow-sm hover:shadow-xl transition-all"
+                     onclick="openLightbox('images/tesa (6).webp', 'Awuko 600 Kum Zımpara Ruloları - Stoktan Hemen Teslim')">
+                    <img src="images/tesa (6).webp" alt="Awuko 600 Kum Zımpara Ruloları" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="img-fallback-box"><i data-lucide="image" class="w-8 h-8 mb-2"></i><span class="text-xs font-mono">images/tesa (6).webp</span></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent flex items-end p-5">
+                        <p class="text-sm font-medium text-white">Awuko 600 Kum Zımpara Ruloları</p>
+                    </div>
+                </div>
+
+                <!-- Galeri 2 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-espresso aspect-[4/3] cursor-pointer shadow-sm hover:shadow-xl transition-all"
+                     onclick="openLightbox('images/tesa (8).webp', 'Hardy Tıraş Bıçakları - Hassas Çelik Kesim Teknolojisi')">
+                    <img src="images/tesa (8).webp" alt="Hardy Çelik Kesim Teknolojisi" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="img-fallback-box"><i data-lucide="image" class="w-8 h-8 mb-2"></i><span class="text-xs font-mono">images/tesa (8).webp</span></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent flex items-end p-5">
+                        <p class="text-sm font-medium text-white">Hardy Çelik Kesim Teknolojisi</p>
+                    </div>
+                </div>
+
+                <!-- Galeri 3 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-espresso aspect-[4/3] cursor-pointer shadow-sm hover:shadow-xl transition-all"
+                     onclick="openLightbox('images/tesa (15).jpg', 'Uzman Kalite Kontrol &amp; Deri İşçiliği')">
+                    <img src="images/tesa (15).jpg" alt="Kalite Kontrol ve Deri İşçiliği" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="img-fallback-box"><i data-lucide="image" class="w-8 h-8 mb-2"></i><span class="text-xs font-mono">images/tesa (15).jpg</span></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent flex items-end p-5">
+                        <p class="text-sm font-medium text-white">Kalite Kontrol &amp; Deri İşçiliği</p>
+                    </div>
+                </div>
+
+                <!-- Galeri 4 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-espresso aspect-[4/3] cursor-pointer shadow-sm hover:shadow-xl transition-all"
+                     onclick="openLightbox('images/tesa (2).jpg', 'İzmir Menemen Serbest Bölge Lojistik Operasyonu')">
+                    <img src="images/tesa (2).jpg" alt="İzmir Menemen Serbest Bölge Deposu" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="img-fallback-box"><i data-lucide="image" class="w-8 h-8 mb-2"></i><span class="text-xs font-mono">images/tesa (2).jpg</span></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent flex items-end p-5">
+                        <p class="text-sm font-medium text-white">Serbest Bölge Lojistik Operasyonu</p>
+                    </div>
+                </div>
+
+                <!-- Galeri 5 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-espresso aspect-[4/3] cursor-pointer shadow-sm hover:shadow-xl transition-all"
+                     onclick="openLightbox('images/tesa (7).webp', 'Awuko Zımpara Kağıdı Geniş Stok')">
+                    <img src="images/tesa (7).webp" alt="Awuko Zımpara Kağıdı" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="img-fallback-box"><i data-lucide="image" class="w-8 h-8 mb-2"></i><span class="text-xs font-mono">images/tesa (7).webp</span></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent flex items-end p-5">
+                        <p class="text-sm font-medium text-white">Awuko Zımpara Kağıdı Stokları</p>
+                    </div>
+                </div>
+
+                <!-- Galeri 6 -->
+                <div class="group relative rounded-2xl overflow-hidden border border-stone-200 bg-espresso aspect-[4/3] cursor-pointer shadow-sm hover:shadow-xl transition-all"
+                     onclick="openLightbox('images/tesa (9).webp', 'Hardy Endüstriyel Tıraş Bıçakları')">
+                    <img src="images/tesa (9).webp" alt="Hardy Tıraş Bıçakları" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="img-fallback-box"><i data-lucide="image" class="w-8 h-8 mb-2"></i><span class="text-xs font-mono">images/tesa (9).webp</span></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent flex items-end p-5">
+                        <p class="text-sm font-medium text-white">Hardy Endüstriyel Tıraş Bıçakları</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. İLETİŞİM BÖLÜMÜ                                                    -->
+    <!-- ===================================================================== -->
+    <section id="iletisim" class="py-24 bg-stoneWarm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <span class="text-xs font-bold tracking-[0.2em] text-cognac uppercase">Ailemize Katılın</span>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso mt-3 mb-4">
-                    Bizimle İletişime Geçin
+                <span class="text-xs font-bold tracking-[0.25em] text-tesaRed uppercase">Ailemize Katılın</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso mt-2 mb-4">
+                    Bizimle İletişime Geçin!
                 </h2>
                 <p class="text-stone-600 text-base">
-                    Ürünlerimiz, fiyat teklifleri veya distribütörlük detayları için bize ulaşın.
-                    <span class="block text-sm text-cognac font-medium mt-1">Endişe duymayın, size spam mailler atmayız.</span>
+                    Sipariş, fiyat teklifi veya ürünlerimiz hakkında detaylı bilgi almak için bize ulaşabilirsiniz.
+                    <span class="block text-sm text-tesaRed font-medium mt-1">Endişe duymayın, size spam mailler atmayız.</span>
                 </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
-                <!-- Sol Kolon: İletişim Bilgi Kartları -->
+                <!-- Sol: İletişim Bilgileri -->
                 <div class="lg:col-span-5 space-y-5">
-                    <!-- Adres -->
-                    <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-cream text-cognac flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-tesaRed/10 text-tesaRed flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="font-semibold text-espresso text-base mb-1">Merkez &amp; Serbest Bölge Deposu</h3>
-                            <p class="text-stone-600 text-sm leading-relaxed">
-                                İzmir Serbest Bölge Akasya Sok. No:1<br>Menemen - İzmir / Türkiye
+                            <h3 class="font-bold text-espresso text-base mb-1">Adres</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                İzmir Serbest Bölge Akasya sok. No:1<br>Menemen-İzmir/Türkiye
                             </p>
                         </div>
                     </div>
 
-                    <!-- Telefon -->
-                    <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-cream text-cognac flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-tesaRed/10 text-tesaRed flex items-center justify-center shrink-0">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="font-semibold text-espresso text-base mb-1">Telefon &amp; WhatsApp</h3>
-                            <a href="tel:+905327802696" class="text-stone-600 hover:text-cognac text-sm font-medium transition-colors">
+                            <h3 class="font-bold text-espresso text-base mb-1">Telefon &amp; WhatsApp</h3>
+                            <a href="tel:+905327802696" class="text-sm text-stone-700 hover:text-tesaRed transition-colors font-semibold">
                                 +90 532 780 26 96
                             </a>
                         </div>
                     </div>
 
-                    <!-- E-posta -->
-                    <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-cream text-cognac flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-tesaRed/10 text-tesaRed flex items-center justify-center shrink-0">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="font-semibold text-espresso text-base mb-1">E-posta</h3>
-                            <a href="mailto:info@tesaderi.com" class="text-stone-600 hover:text-cognac text-sm font-medium transition-colors">
+                            <h3 class="font-bold text-espresso text-base mb-1">E-posta</h3>
+                            <a href="mailto:info@tesaderi.com" class="text-sm text-stone-700 hover:text-tesaRed transition-colors font-semibold">
                                 info@tesaderi.com
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Sağ Kolon: İnteraktif Teklif / İletişim Formu -->
-                <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-2xl border border-stone-200/80 shadow-sm">
+                <!-- Sağ: İnteraktif Form -->
+                <div class="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-white border border-stone-200 shadow-xl">
                     <form id="contact-form" novalidate class="space-y-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
-                                <label for="fullName" class="block text-sm font-semibold text-espresso mb-1.5">Ad Soyad *</label>
-                                <input type="text" id="fullName" name="fullName" required placeholder="Adınız ve Soyadınız" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-stone-300 focus:border-cognac focus:ring-2 focus:ring-cognac/20 outline-none text-sm transition-all">
+                                <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Ad Soyad *</label>
+                                <input type="text" id="fullName" required placeholder="Adınız ve Soyadınız" class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-stone-300 focus:border-tesaRed focus:ring-2 focus:ring-tesaRed/20 outline-none text-sm text-espresso placeholder-stone-400 transition-all">
                             </div>
                             <div>
-                                <label for="company" class="block text-sm font-semibold text-espresso mb-1.5">Firma Adı</label>
-                                <input type="text" id="company" name="company" placeholder="Firma Ünvanı" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-stone-300 focus:border-cognac focus:ring-2 focus:ring-cognac/20 outline-none text-sm transition-all">
+                                <label for="company" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Firma Adı</label>
+                                <input type="text" id="company" placeholder="Firma Ünvanı" class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-stone-300 focus:border-tesaRed focus:ring-2 focus:ring-tesaRed/20 outline-none text-sm text-espresso placeholder-stone-400 transition-all">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
-                                <label for="email" class="block text-sm font-semibold text-espresso mb-1.5">E-posta Adresi *</label>
-                                <input type="email" id="email" name="email" required placeholder="ornek@firma.com" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-stone-300 focus:border-cognac focus:ring-2 focus:ring-cognac/20 outline-none text-sm transition-all">
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">E-posta *</label>
+                                <input type="email" id="email" required placeholder="ornek@firma.com" class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-stone-300 focus:border-tesaRed focus:ring-2 focus:ring-tesaRed/20 outline-none text-sm text-espresso placeholder-stone-400 transition-all">
                             </div>
                             <div>
-                                <label for="productSelect" class="block text-sm font-semibold text-espresso mb-1.5">İlgilenilen Ürün / Marka</label>
-                                <select id="productSelect" name="productSelect" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-stone-300 focus:border-cognac focus:ring-2 focus:ring-cognac/20 outline-none text-sm transition-all">
+                                <label for="productSelect" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">İlgilenilen Ürün</label>
+                                <select id="productSelect" class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-stone-300 focus:border-tesaRed focus:ring-2 focus:ring-tesaRed/20 outline-none text-sm text-espresso transition-all">
                                     <option value="Genel Bilgi / Teklif">Genel Bilgi / Teklif</option>
-                                    <option value="Ham Deri (Ham, Pikle, Kromlu)">Ham Deri (Ham, Pikle, Kromlu)</option>
+                                    <option value="Ham Deri">Ham Deri</option>
+                                    <option value="Kromlu & Yarı Mamül Deri">Kromlu &amp; Yarı Mamül Deri</option>
                                     <option value="Awuko Zımpara Kağıdı">Awuko Zımpara Kağıdı</option>
                                     <option value="Hardy Tıraş Bıçakları">Hardy Tıraş Bıçakları</option>
                                     <option value="Dr. Eberle & Deri Dolap Boyaları">Dr. Eberle &amp; Deri Dolap Boyaları</option>
-                                    <option value="Genel Sipariş / Serbest Bölge Teslimat">Genel Sipariş / Serbest Bölge Teslimat</option>
+                                    <option value="Endüstriyel Şerit Bıçaklar">Endüstriyel Şerit Bıçaklar</option>
                                 </select>
                             </div>
                         </div>
 
                         <div>
-                            <label for="message" class="block text-sm font-semibold text-espresso mb-1.5">Mesajınız *</label>
-                            <textarea id="message" name="message" rows="4" required placeholder="Talep ettiğiniz ürün, miktar veya teslimat detaylarını paylaşabilirsiniz..." class="w-full px-4 py-3 rounded-xl bg-alabaster border border-stone-300 focus:border-cognac focus:ring-2 focus:ring-cognac/20 outline-none text-sm transition-all resize-none"></textarea>
+                            <label for="message" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Mesajınız *</label>
+                            <textarea id="message" rows="4" required placeholder="Talep ettiğiniz ürün, miktar veya teslimat detaylarını yazabilirsiniz..." class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-stone-300 focus:border-tesaRed focus:ring-2 focus:ring-tesaRed/20 outline-none text-sm text-espresso placeholder-stone-400 transition-all resize-none"></textarea>
                         </div>
 
-                        <!-- Hata Mesajı Kutusu -->
                         <div id="form-error" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
                             Lütfen zorunlu alanları (Ad Soyad, geçerli E-posta ve Mesaj) eksiksiz doldurun.
                         </div>
 
-                        <!-- Başarı Mesajı Kutusu -->
-                        <div id="form-success" class="hidden p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
-                            <p class="font-bold mb-1">Talebiniz Başarıyla Alındı!</p>
-                            <p>Tesa Deri ekibimiz en kısa sürede sizinle iletişime geçecektir.</p>
+                        <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+                            <p class="font-bold">Mesajınız başarıyla alındı!</p>
+                            <p class="text-xs mt-1">Tesa Deri ekibimiz en kısa sürede sizinle iletişime geçecektir.</p>
                         </div>
 
-                        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-espresso hover:bg-cognac text-white font-semibold text-sm transition-all duration-200 shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                            <span>Teklif / Mesaj Gönder</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-tesaRed hover:bg-tesaRedDark text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-tesaRed/25 flex items-center justify-center gap-2">
+                            <span>Mesaj Gönder</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
                         </button>
                     </form>
                 </div>
@@ -634,101 +829,92 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 7. FOOTER                                                             -->
+    <!-- 9. FOOTER (Koyu Espresso Zemin + Beyaz Logo Kapsülü)                  -->
     <!-- ===================================================================== -->
     <footer class="bg-espresso text-stone-300 border-t border-white/10 pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-                <!-- Marka Özeti -->
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-saddle to-cognac flex items-center justify-center">
-                            <span class="font-serif text-white font-bold text-lg">T</span>
-                        </div>
-                        <div>
-                            <span class="font-serif text-xl font-bold tracking-wider text-white block leading-none">TESA DERİ</span>
-                            <span class="text-[10px] tracking-[0.25em] text-saddle font-semibold uppercase">EST. 1986</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-stone-400 leading-relaxed">
-                        1986'dan bu yana ham deri, yarı mamül deri, deri kimyasalları ve endüstriyel ekipmanlarda güvenilir global iş ortağınız.
+                <!-- Marka & Logo -->
+                <div class="space-y-4">
+                    <a href="#anasayfa" class="bg-white px-4 py-2.5 rounded-xl inline-flex items-center shadow-sm">
+                        <img
+                            src="images/tesalogo.png"
+                            alt="Tesa Deri Since 1986"
+                            class="h-10 w-auto object-contain"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        >
+                        <span class="hidden font-serif text-lg font-bold text-espresso">TESA DERİ <span class="text-tesaRed text-xs">1986</span></span>
+                    </a>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        1986 yılından bu yana ham deri, yarı mamül deri, deri kimyasalları ve endüstriyel ekipmanlarda global çözüm ortağınız.
                     </p>
                 </div>
 
                 <!-- Hızlı Bağlantılar -->
                 <div>
-                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Hızlı Bağlantılar</h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li><a href="#anasayfa" class="hover:text-saddle transition-colors">Anasayfa</a></li>
-                        <li><a href="#urunlerimiz" class="hover:text-saddle transition-colors">Hakkımızda &amp; Ürünler</a></li>
-                        <li><a href="#markalarimiz" class="hover:text-saddle transition-colors">Markalarımız</a></li>
-                        <li><a href="#kalite-lojistik" class="hover:text-saddle transition-colors">Lojistik</a></li>
-                        <li><a href="#iletisim" class="hover:text-saddle transition-colors">İletişim</a></li>
+                    <h4 class="font-serif text-white font-bold text-base mb-4">Hızlı Bağlantılar</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li><a href="#anasayfa" class="hover:text-cognacLight transition-colors">Anasayfa</a></li>
+                        <li><a href="#hakkimizda" class="hover:text-cognacLight transition-colors">Hakkımızda</a></li>
+                        <li><a href="#urunlerimiz" class="hover:text-cognacLight transition-colors">Ürünlerimiz</a></li>
+                        <li><a href="#lojistik" class="hover:text-cognacLight transition-colors">Lojistik &amp; Depo</a></li>
+                        <li><a href="#galeri" class="hover:text-cognacLight transition-colors">Galeri</a></li>
                     </ul>
                 </div>
 
                 <!-- Markalarımız -->
                 <div>
-                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Markalarımız</h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li><button onclick="openProductModal('hardy')" class="hover:text-saddle transition-colors">Hardy</button></li>
-                        <li><button onclick="openProductModal('awuko')" class="hover:text-saddle transition-colors">Awuko</button></li>
-                        <li><button onclick="openProductModal('kimyasal')" class="hover:text-saddle transition-colors">Dr. Eberle</button></li>
-                        <li><button onclick="openProductModal('kimyasal')" class="hover:text-saddle transition-colors">Deri Dolap Boyaları</button></li>
+                    <h4 class="font-serif text-white font-bold text-base mb-4">Markalarımız</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li><a href="#markalarimiz" class="hover:text-cognacLight transition-colors">Awuko Zımpara (Almanya)</a></li>
+                        <li><a href="#markalarimiz" class="hover:text-cognacLight transition-colors">Hardy Bıçakları (İngiltere)</a></li>
+                        <li><a href="#markalarimiz" class="hover:text-cognacLight transition-colors">Dr. Eberle Kimyasalları</a></li>
+                        <li><a href="#markalarimiz" class="hover:text-cognacLight transition-colors">Deri Dolap Boyaları</a></li>
                     </ul>
                 </div>
 
                 <!-- İletişim -->
                 <div>
-                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">İletişim</h4>
+                    <h4 class="font-serif text-white font-bold text-base mb-4">İletişim</h4>
                     <ul class="space-y-2.5 text-sm text-stone-400">
-                        <li>İzmir Serbest Bölge Akasya Sok. No:1 Menemen - İzmir / Türkiye</li>
+                        <li>İzmir Serbest Bölge Akasya sok. No:1 Menemen-İzmir/Türkiye</li>
                         <li><a href="tel:+905327802696" class="hover:text-white transition-colors">+90 532 780 26 96</a></li>
                         <li><a href="mailto:info@tesaderi.com" class="hover:text-white transition-colors">info@tesaderi.com</a></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+            <!-- Alt Telif & İmza Satırı -->
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
                 <p>Copyright &copy; 2026 Tesa Deri. Tüm hakları saklıdır.</p>
-                <p class="flex items-center gap-1.5">
-                    <span>Tasarım &amp; Teknoloji:</span>
-                    <a href="https://bilisimyardim.com.tr" target="_blank" rel="noopener noreferrer" class="text-saddle hover:text-white font-semibold tracking-wide transition-colors">
-                        bilisimyardim.com.tr
-                    </a>
-                </p>
+                <a href="https://bilisimyardim.com.tr" target="_blank" rel="noopener noreferrer" class="text-cognacLight hover:text-white font-semibold tracking-wide transition-colors">
+                    bilisimyardim.com.tr
+                </a>
             </div>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- ÜRÜN DETAY MODALI                                                     -->
+    <!-- TAM EKRAN LIGHTBOX MODALI                                             -->
     <!-- ===================================================================== -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/80 backdrop-blur-sm" aria-modal="true" role="dialog">
-        <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative transform transition-all">
-            <button onclick="closeProductModal()" aria-label="Kapat" class="absolute top-5 right-5 p-2 rounded-lg text-stone-400 hover:text-espresso hover:bg-stone-100 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-cognac/10 text-cognac text-xs font-semibold mb-3"></span>
-            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-4"></h3>
-            <p id="modal-desc" class="text-stone-600 text-sm sm:text-base leading-relaxed mb-5"></p>
-            <ul id="modal-features" class="space-y-2.5 mb-7 text-sm text-stone-700"></ul>
-            <div class="flex flex-col sm:flex-row gap-3">
-                <button id="modal-cta" class="flex-1 py-3.5 px-5 rounded-xl bg-cognac hover:bg-saddle text-white font-semibold text-sm transition-colors shadow-md">
-                    Teklif / Sipariş Talebi Oluştur
-                </button>
-                <button onclick="closeProductModal()" class="py-3.5 px-5 rounded-xl bg-stone-100 hover:bg-stone-200 text-espresso font-semibold text-sm transition-colors">
-                    Kapat
-                </button>
+    <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-8 bg-espresso/95 backdrop-blur-md" role="dialog" aria-modal="true">
+        <button onclick="closeLightbox()" aria-label="Kapat" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-charcoal border border-white/15 hover:border-tesaRed text-white hover:text-tesaRed flex items-center justify-center transition-colors z-10">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <div class="relative max-h-[80vh] w-full flex items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-charcoal p-2">
+                <img id="lightbox-img" src="" alt="" class="max-h-[76vh] w-auto max-w-full object-contain rounded-xl">
             </div>
+            <p id="lightbox-caption" class="mt-4 text-sm sm:text-base font-medium text-white/90 text-center"></p>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- YÜZEN WHATSAPP WIDGET'I                                               -->
+    <!-- 10. YÜZEN WHATSAPP BUTONU                                             -->
     <!-- ===================================================================== -->
     <div class="fixed bottom-6 right-6 z-40 flex items-center gap-3 group">
-        <div class="hidden sm:block bg-white text-espresso text-xs font-medium px-4 py-2.5 rounded-xl shadow-xl border border-stone-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+        <div class="hidden sm:block bg-white text-espresso text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-stone-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
             Merhaba 👋 Sorularınızı WhatsApp'tan bize iletebilirsiniz
         </div>
         <a href="https://wa.me/905327802696" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile İletişime Geç" class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-200">
@@ -737,10 +923,22 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT: Mobil Menü, Scroll Animasyonları, Modal ve Form           -->
+    <!-- JAVASCRIPT: İkonlar, Mobil Menü, Lightbox, Form ve Animasyonlar       -->
     <!-- ===================================================================== -->
     <script>
-        // 1. Mobil Menü Kontrolü
+        // Lucide ikonlarını başlat
+        lucide.createIcons();
+
+        // 1. Görsel Hata Yönetimi
+        function handleImgError(imgEl) {
+            imgEl.style.display = 'none';
+            const fallback = imgEl.nextElementSibling;
+            if (fallback && fallback.classList.contains('img-fallback-box')) {
+                fallback.style.display = 'flex';
+            }
+        }
+
+        // 2. Mobil Menü Kontrolü
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const iconOpen = document.getElementById('menu-icon-open');
@@ -760,8 +958,7 @@
             });
         });
 
-        // 2. Kaydırma Animasyonları (IntersectionObserver)
-        const revealElements = document.querySelectorAll('.reveal');
+        // 3. Kaydırma Animasyonları
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -769,116 +966,48 @@
                     revealObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1 });
 
-        revealElements.forEach(el => revealObserver.observe(el));
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        // 3. Ürün Detay Modalı Verileri ve Fonksiyonları
-        const productData = {
-            'ham-deri': {
-                badge: 'Ham, Pikle & Kromlu',
-                title: 'Ham Deri',
-                desc: 'Dünyanın seçkin bölgelerinden ithal edilen en kaliteli ham, pikle ve kromlu derileri uzman ekibimizin kalite kontrol süreçlerinden geçirerek işletmenize ulaştırıyoruz.',
-                features: [
-                    'Seçkin menşelerden yüksek standartlı ham deri tedariği',
-                    'Pikle ve wet-blue (kromlu) yarı mamül seçenekleri',
-                    'İzmir Menemen Serbest Bölge deposundan hızlı teslimat'
-                ],
-                selectValue: 'Ham Deri (Ham, Pikle, Kromlu)'
-            },
-            'awuko': {
-                badge: 'Alman Devi • Tek Yetkili Satıcı',
-                title: 'Awuko Zımpara Kağıdı',
-                desc: 'Tesa Deri, Alman devi Awuko firmasının Türkiye\'de bulunan tek satıcısı ve resmi distribütörüdür. Deri yüzey işlemede maksimum hassasiyet ve uzun ömür sunar.',
-                features: [
-                    'Alman mühendisliği ile üstün aşındırma performansı',
-                    'Farklı kum (grit) ve ölçü seçenekleriyle geniş stok',
-                    'Resmi Türkiye distribütörü garantisi ve teknik destek'
-                ],
-                selectValue: 'Awuko Zımpara Kağıdı'
-            },
-            'hardy': {
-                badge: 'İngiliz Devi • Tek Yetkili Satıcı',
-                title: 'Hardy Tıraş Bıçakları',
-                desc: 'Tesa Deri, İngiliz devi Hardy firmasının Türkiye\'de bulunan tek satıcısı ve resmi distribütörüdür. Endüstriyel deri tıraş makineleri için yüksek dayanımlı bıçaklar sunar.',
-                features: [
-                    'İngiliz çelik kalitesi ile pürüzsüz ve eşit kesim',
-                    'Uzun çalışma ömrü ve düşük bakım maliyeti',
-                    'Resmi distribütör güvencesi ile doğrudan tedarik'
-                ],
-                selectValue: 'Hardy Tıraş Bıçakları'
-            },
-            'kimyasal': {
-                badge: 'Kimyasal & Boya Çözümleri',
-                title: 'Dr. Eberle & Deri Dolap Boyaları',
-                desc: 'Deri işleme süreçlerinizde yüksek renk haslığı, homojen dağılım ve üstün doku sağlayan Dr. Eberle kimyasalları ve profesyonel deri dolap boyaları.',
-                features: [
-                    'Dr. Eberle yüksek performanslı tabaklama ve finisaj kimyasalları',
-                    'Zengin renk paletine sahip profesyonel deri dolap boyaları',
-                    'Çevre ve kalite standartlarına tam uyumluluk'
-                ],
-                selectValue: 'Dr. Eberle & Deri Dolap Boyaları'
-            }
-        };
+        // 4. Lightbox Modal Fonksiyonları
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
 
-        const modal = document.getElementById('product-modal');
-        const modalBadge = document.getElementById('modal-badge');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDesc = document.getElementById('modal-desc');
-        const modalFeatures = document.getElementById('modal-features');
-        const modalCta = document.getElementById('modal-cta');
-
-        function openProductModal(key) {
-            const item = productData[key];
-            if (!item) return;
-
-            modalBadge.textContent = item.badge;
-            modalTitle.textContent = item.title;
-            modalDesc.textContent = item.desc;
-            modalFeatures.innerHTML = item.features.map(f => `
-                <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-cognac shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                    <span>${f}</span>
-                </li>
-            `).join('');
-
-            modalCta.onclick = () => {
-                closeProductModal();
-                prefillInquiry(item.selectValue);
-            };
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxImg.alt = caption;
+            lightboxCaption.textContent = caption;
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
             document.body.style.overflow = 'hidden';
         }
 
-        function closeProductModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
             document.body.style.overflow = '';
         }
 
-        // Modal dışına tıklayınca veya ESC tuşuna basınca kapatma
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeProductModal();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProductModal();
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
         });
 
-        // İletişim Formunu Otomatik Doldurma ve Kaydırma
-        function prefillInquiry(productValue) {
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+
+        // 5. Teklif Formunu Ürünle Otomatik Doldurma
+        function prefillInquiry(productName) {
             const select = document.getElementById('productSelect');
-            if (select) {
-                select.value = productValue;
-            }
-            const contactSection = document.getElementById('iletisim');
-            if (contactSection) {
-                contactSection.scrollIntoView({ behavior: 'smooth' });
-            }
+            if (select) select.value = productName;
+            document.getElementById('iletisim').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // 4. İletişim Formu Doğrulama ve Gönderim Simülasyonu
+        // 6. İletişim Formu Doğrulama
         const contactForm = document.getElementById('contact-form');
         const formError = document.getElementById('form-error');
         const formSuccess = document.getElementById('form-success');
