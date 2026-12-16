@@ -85,6 +85,27 @@
             padding: 1.5rem;
             color: #D49E5A;
         }
+
+        /* Hero Otomatik Slayt Geçiş & Yumuşak Zoom Efektleri */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hero-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+        .hero-slide img {
+            transform: scale(1.06);
+            transition: transform 5.5s ease-out;
+        }
+        .hero-slide.active img {
+            transform: scale(1);
+        }
     </style>
 </head>
 <body class="bg-ivory text-stone-800 font-sans antialiased selection:bg-tesaRed selection:text-white overflow-x-hidden">
@@ -113,40 +134,38 @@
                 <nav class="hidden lg:flex items-center space-x-7">
                     <a href="#anasayfa" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Anasayfa</a>
                     <a href="#hakkimizda" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Hakkımızda</a>
-                    <a href="#urunlerimiz" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Ürünlerimiz</a>
                     <a href="#markalarimiz" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Markalarımız</a>
+                    <a href="#urunlerimiz" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Ürünlerimiz</a>
                     <a href="#lojistik" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Lojistik</a>
                     <a href="#galeri" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">Galeri</a>
                     <a href="#iletisim" class="text-sm font-medium text-stone-600 hover:text-tesaRed transition-colors">İletişim</a>
                 </nav>
 
-                <!-- Masaüstü CTA Butonu -->
-                <div class="hidden lg:flex items-center">
-                    <a href="#iletisim" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tesaRed hover:bg-tesaRedDark text-white text-sm font-semibold transition-all duration-200 shadow-md shadow-tesaRed/20 hover:-translate-y-0.5">
+                <!-- Masaüstü Teklif Butonu & Mobil Menü Butonu -->
+                <div class="flex items-center gap-3">
+                    <a href="#iletisim" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tesaRed hover:bg-tesaRedDark text-white text-sm font-semibold shadow-md shadow-tesaRed/20 transition-all duration-200">
                         <span>Teklif Al</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                     </a>
-                </div>
 
-                <!-- Mobil Menü Butonu -->
-                <button id="mobile-menu-btn" aria-label="Menüyü Aç/Kapat" class="lg:hidden p-2.5 rounded-xl text-stone-700 hover:text-tesaRed hover:bg-stone-100 transition-colors">
-                    <i id="menu-icon-open" data-lucide="menu" class="w-6 h-6"></i>
-                    <i id="menu-icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
-                </button>
+                    <button id="mobile-menu-btn" type="button" aria-label="Menüyü Aç/Kapat" class="lg:hidden p-2.5 rounded-xl bg-stoneWarm text-espresso hover:text-tesaRed border border-stone-200 transition-colors">
+                        <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+                        <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- Mobil Açılır Menü -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-6 space-y-1 shadow-xl">
-            <a href="#anasayfa" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Anasayfa</a>
-            <a href="#hakkimizda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Hakkımızda</a>
-            <a href="#urunlerimiz" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Ürünlerimiz</a>
-            <a href="#markalarimiz" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Markalarımız</a>
-            <a href="#lojistik" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Lojistik</a>
-            <a href="#galeri" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">Galeri</a>
-            <a href="#iletisim" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-tesaRed">İletişim</a>
-            <div class="pt-3">
-                <a href="#iletisim" class="mobile-link block w-full text-center px-5 py-3.5 rounded-xl bg-tesaRed hover:bg-tesaRedDark text-white font-semibold transition-colors">Teklif Al</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-200 shadow-lg">
+            <div class="px-4 pt-3 pb-5 space-y-1.5">
+                <a href="#anasayfa" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stoneWarm hover:text-tesaRed transition-colors">Anasayfa</a>
+                <a href="#hakkimizda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stoneWarm hover:text-tesaRed transition-colors">Hakkımızda</a>
+                <a href="#markalarimiz" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stoneWarm hover:text-tesaRed transition-colors">Markalarımız</a>
+                <a href="#urunlerimiz" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stoneWarm hover:text-tesaRed transition-colors">Ürünlerimiz</a>
+                <a href="#lojistik" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stoneWarm hover:text-tesaRed transition-colors">Lojistik</a>
+                <a href="#galeri" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stoneWarm hover:text-tesaRed transition-colors">Galeri</a>
+                <a href="#iletisim" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-tesaRed hover:bg-tesaRedDark text-center mt-3 transition-colors">İletişim &amp; Teklif Al</a>
             </div>
         </div>
     </header>
@@ -154,84 +173,175 @@
     <!-- ===================================================================== -->
     <!-- 2. HERO & HAKKIMIZDA BÖLÜMÜ                                           -->
     <!-- ===================================================================== -->
-    <section id="anasayfa" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-ivory via-stoneWarm/60 to-ivory">
-        <!-- Dekoratif Yumuşak Arka Plan Tonları -->
-        <div class="absolute top-16 right-0 w-[480px] h-[480px] bg-cognac/10 rounded-full blur-[110px] pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-[380px] h-[380px] bg-tesaRed/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <section id="anasayfa" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-ivory overflow-hidden">
+        <!-- İnce Dekoratif Arka Plan Dokusu -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-stoneWarm/80 to-transparent pointer-events-none"></div>
 
-        <div id="hakkimizda" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                <!-- Sol Kolon: Başlık & Kurumsal Metin -->
-                <div class="lg:col-span-6">
-                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-stone-200 shadow-sm mb-7">
+
+                <!-- Sol Kolon: Kurumsal Tanıtım & Hakkımızda -->
+                <div id="hakkimizda" class="lg:col-span-6 space-y-7 scroll-mt-28">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-stone-200 shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-tesaRed animate-pulse"></span>
-                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-stone-700">1986'dan Beri Global Deri &amp; Ekipman Tedarikçisi</span>
+                        <span class="text-xs font-bold tracking-[0.18em] text-espresso uppercase">1986'dan Beri Global Deri Tedarikçiniz</span>
                     </div>
 
-                    <h1 class="font-serif text-4xl sm:text-5xl xl:text-[54px] font-bold text-espresso leading-[1.12] tracking-tight mb-6">
-                        1986'dan Beri Deri Sektöründe <span class="text-tesaRed italic font-medium">Güven</span> ve <span class="text-cognac">Kalite</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold text-espresso leading-[1.12] tracking-tight">
+                        Ham Deriden <span class="text-tesaRed italic font-semibold">Endüstriyel Mükemmelliğe</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-8">
+                    <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl">
                         <strong class="text-espresso font-semibold">Tesa Deri San. Tic. Ltd. Şti.</strong> yenilikçi, genç ve dinamik ekibi ile ham deri, yarı mamül deri ve deri kimyasalları sektöründe faaliyetini 1986 yılından bu yana sürdürmektedir.
                     </p>
 
-                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
-                        <a href="#urunlerimiz" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-espresso hover:bg-charcoal text-white font-semibold transition-all duration-200 shadow-lg shadow-espresso/15 hover:-translate-y-0.5">
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <a href="#urunlerimiz" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-tesaRed hover:bg-tesaRedDark text-white font-semibold text-sm shadow-lg shadow-tesaRed/25 transition-all duration-200">
                             <span>Ürünlerimizi Keşfet</span>
-                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
-                        <a href="#iletisim" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-stone-50 text-espresso border border-stone-300 hover:border-tesaRed font-semibold transition-all duration-200">
-                            <span>İletişime Geç</span>
+                        <a href="#iletisim" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-stoneWarm text-espresso border border-stone-300 font-semibold text-sm shadow-sm transition-all duration-200">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-tesaRed"></i>
+                            <span>Bizimle İletişime Geçin</span>
                         </a>
                     </div>
 
-                    <!-- Mini Kurumsal İstatistikler -->
-                    <div class="grid grid-cols-3 gap-4 pt-7 border-t border-stone-200/90">
+                    <!-- Güven & Tecrübe Özet Şeridi -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/90 max-w-lg">
                         <div>
-                            <p class="font-serif text-2xl sm:text-3xl font-bold text-tesaRed">40+</p>
-                            <p class="text-xs text-stone-500 font-medium mt-1">Yıllık Sektör Tecrübesi</p>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso">1986</p>
+                            <p class="text-xs text-stone-500 mt-0.5 font-medium">Köklü Miras</p>
                         </div>
                         <div>
-                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Tek Yetkili</p>
-                            <p class="text-xs text-stone-500 font-medium mt-1">Awuko &amp; Hardy Türkiye</p>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-tesaRed">Tek Yetkili</p>
+                            <p class="text-xs text-stone-500 mt-0.5 font-medium">Awuko &amp; Hardy</p>
                         </div>
                         <div>
-                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cognac">Worldwide</p>
-                            <p class="text-xs text-stone-500 font-medium mt-1">Serbest Bölge Lojistiği</p>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Worldwide</p>
+                            <p class="text-xs text-stone-500 mt-0.5 font-medium">Serbest Bölge Üssü</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Sağ Kolon: Çift Görselli Vitrin -->
+                <!-- Sağ Kolon: Otomatik Slaytlı Vitrin -->
                 <div class="lg:col-span-6 relative">
-                    <!-- Ana Vitrin Görseli -->
-                    <div class="relative rounded-3xl overflow-hidden border border-stone-200 shadow-2xl bg-espresso aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] max-h-[550px] w-full group cursor-pointer"
-                         onclick="openLightbox('images/tesa (15).webp', 'Tesa Deri Kalite Kontrol ve Deri İşçiliği')">
-                        <img
-                            src="images/tesa (15).webp"
-                            alt="Tesa Deri Kalite Kontrol ve Deri İşçiliği"
-                            onerror="handleImgError(this)"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        >
-                        <div class="img-fallback-box">
-                            <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
-                            <span class="text-xs font-mono text-white/80">images/tesa (15).webp</span>
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent pointer-events-none"></div>
-                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between pointer-events-none">
-                            <div>
-                                <span class="text-[11px] uppercase tracking-widest text-cognacLight font-semibold">Kalite &amp; İşçilik</span>
-                                <p class="text-sm font-medium text-white">Uzman Kalite Kontrol Süreçleri</p>
+                    <!-- Ana Vitrin Otomatik Slayt Alanı -->
+                    <div id="hero-slideshow" class="relative rounded-3xl overflow-hidden border border-stone-200 shadow-2xl bg-espresso aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] max-h-[550px] w-full group">
+
+                        <!-- Slayt 1: Kalite Kontrol -->
+                        <div class="hero-slide active cursor-pointer" onclick="openLightbox('images/tesa (15).webp', 'Tesa Deri — Uzman Kalite Kontrol ve Deri İşçiliği')">
+                            <img src="images/tesa (15).webp" alt="Tesa Deri Kalite Kontrol ve Deri İşçiliği" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                            <div class="img-fallback-box">
+                                <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                                <span class="text-xs font-mono text-white/80">images/tesa (15).webp</span>
                             </div>
-                            <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white">
-                                <i data-lucide="zoom-in" class="w-4 h-4"></i>
-                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-14 left-5 right-5 pointer-events-none">
+                                <span class="inline-block px-3 py-1 rounded-full bg-tesaRed/90 backdrop-blur-sm text-[11px] uppercase tracking-widest text-white font-semibold mb-1.5">Kalite &amp; İşçilik</span>
+                                <p class="text-sm sm:text-base font-medium text-white">Uzman Kalite Kontrol Süreçleri</p>
+                            </div>
+                        </div>
+
+                        <!-- Slayt 2: İzmir Menemen Serbest Bölge -->
+                        <div class="hero-slide cursor-pointer" onclick="openLightbox('images/tesa (2).webp', 'İzmir Menemen Serbest Bölge Depo ve Lojistik Üssü')">
+                            <img src="images/tesa (2).webp" alt="İzmir Menemen Serbest Bölge Deposu" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                            <div class="img-fallback-box">
+                                <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                                <span class="text-xs font-mono text-white/80">images/tesa (2).webp</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-14 left-5 right-5 pointer-events-none">
+                                <span class="inline-block px-3 py-1 rounded-full bg-tesaRed/90 backdrop-blur-sm text-[11px] uppercase tracking-widest text-white font-semibold mb-1.5">Worldwide Lojistik</span>
+                                <p class="text-sm sm:text-base font-medium text-white">İzmir Menemen Serbest Bölge Deposu</p>
+                            </div>
+                        </div>
+
+                        <!-- Slayt 3: Kromlu & Yarı Mamül Deri -->
+                        <div class="hero-slide cursor-pointer" onclick="openLightbox('images/tesa (1).webp', 'Kromlu &amp; Yarı Mamül Deri (Wet-Blue)')">
+                            <img src="images/tesa (1).webp" alt="Kromlu ve Yarı Mamül Deri" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                            <div class="img-fallback-box">
+                                <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                                <span class="text-xs font-mono text-white/80">images/tesa (1).webp</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-14 left-5 right-5 pointer-events-none">
+                                <span class="inline-block px-3 py-1 rounded-full bg-cognac/90 backdrop-blur-sm text-[11px] uppercase tracking-widest text-white font-semibold mb-1.5">Wet-Blue</span>
+                                <p class="text-sm sm:text-base font-medium text-white">Kromlu &amp; Yarı Mamül Deri Tedariki</p>
+                            </div>
+                        </div>
+
+                        <!-- Slayt 4: Ham Deri -->
+                        <div class="hero-slide cursor-pointer" onclick="openLightbox('images/tesa (3).webp', 'Ham Deri — Ham, Pikle ve Kromlu Deriler')">
+                            <img src="images/tesa (3).webp" alt="Ham Deri" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                            <div class="img-fallback-box">
+                                <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                                <span class="text-xs font-mono text-white/80">images/tesa (3).webp</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-14 left-5 right-5 pointer-events-none">
+                                <span class="inline-block px-3 py-1 rounded-full bg-cognac/90 backdrop-blur-sm text-[11px] uppercase tracking-widest text-white font-semibold mb-1.5">Ham &amp; Pikle Deri</span>
+                                <p class="text-sm sm:text-base font-medium text-white">Dünyadan Özenle Seçilmiş Ham Deriler</p>
+                            </div>
+                        </div>
+
+                        <!-- Slayt 5: Awuko Zımpara Kağıdı -->
+                        <div class="hero-slide cursor-pointer" onclick="openLightbox('images/tesa (7).webp', 'Awuko Zımpara Kağıdı — Almanya Tek Yetkili Distribütörü')">
+                            <img src="images/tesa (7).webp" alt="Awuko Zımpara Kağıdı" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                            <div class="img-fallback-box">
+                                <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                                <span class="text-xs font-mono text-white/80">images/tesa (7).webp</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-14 left-5 right-5 pointer-events-none">
+                                <span class="inline-block px-3 py-1 rounded-full bg-tesaRed/90 backdrop-blur-sm text-[11px] uppercase tracking-widest text-white font-semibold mb-1.5">Almanya • Tek Yetkili</span>
+                                <p class="text-sm sm:text-base font-medium text-white">Awuko Endüstriyel Zımpara Ruloları</p>
+                            </div>
+                        </div>
+
+                        <!-- Slayt 6: Hardy Tıraş Bıçakları -->
+                        <div class="hero-slide cursor-pointer" onclick="openLightbox('images/tesa (9).webp', 'Hardy Tıraş Bıçakları — İngiltere Tek Yetkili Distribütörü')">
+                            <img src="images/tesa (9).webp" alt="Hardy Tıraş Bıçakları" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                            <div class="img-fallback-box">
+                                <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                                <span class="text-xs font-mono text-white/80">images/tesa (9).webp</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-14 left-5 right-5 pointer-events-none">
+                                <span class="inline-block px-3 py-1 rounded-full bg-tesaRed/90 backdrop-blur-sm text-[11px] uppercase tracking-widest text-white font-semibold mb-1.5">İngiltere • Tek Yetkili</span>
+                                <p class="text-sm sm:text-base font-medium text-white">Hardy Hassas Çelik Tıraş Bıçakları</p>
+                            </div>
+                        </div>
+
+                        <!-- Slayt 7: Dr. Eberle Kimyasallar -->
+                        <div class="hero-slide cursor-pointer" onclick="openLightbox('images/tesa (5).webp', 'Dr. Eberle Deri Kimyasalları &amp; Dolap Boyaları')">
+                            <img src="images/tesa (5).webp" alt="Dr. Eberle Deri Kimyasalları" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                            <div class="img-fallback-box">
+                                <i data-lucide="image" class="w-8 h-8 mb-2 opacity-80"></i>
+                                <span class="text-xs font-mono text-white/80">images/tesa (5).webp</span>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/15 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-14 left-5 right-5 pointer-events-none">
+                                <span class="inline-block px-3 py-1 rounded-full bg-cognac/90 backdrop-blur-sm text-[11px] uppercase tracking-widest text-white font-semibold mb-1.5">Kimyasal &amp; Boya</span>
+                                <p class="text-sm sm:text-base font-medium text-white">Dr. Eberle Kimyasallar &amp; Dolap Boyaları</p>
+                            </div>
+                        </div>
+
+                        <!-- İleri / Geri Ok Butonları -->
+                        <button type="button" id="hero-prev" aria-label="Önceki Slayt" class="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-espresso/60 hover:bg-tesaRed text-white border border-white/20 backdrop-blur-md flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button type="button" id="hero-next" aria-label="Sonraki Slayt" class="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-espresso/60 hover:bg-tesaRed text-white border border-white/20 backdrop-blur-md flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+
+                        <!-- Tıklanabilir Nokta Göstergeleri -->
+                        <div id="hero-dots" class="absolute bottom-5 left-5 right-5 z-20 flex items-center gap-2">
+                            <!-- JS ile otomatik doldurulur -->
                         </div>
                     </div>
 
                     <!-- Yüzen Detay Kartı -->
-                    <div class="hidden sm:block absolute -bottom-7 -left-7 w-56 rounded-2xl overflow-hidden border-2 border-white shadow-2xl bg-white cursor-pointer group"
+                    <div class="hidden sm:block absolute -bottom-7 -left-7 z-30 w-56 rounded-2xl overflow-hidden border-2 border-white shadow-2xl bg-white cursor-pointer group"
                          onclick="openLightbox('images/tesa (1).webp', 'Kromlu &amp; Yarı Mamül Deri (Wet-Blue)')">
                         <div class="aspect-[4/3] w-full overflow-hidden bg-espresso">
                             <img
@@ -944,19 +1054,21 @@
         const iconOpen = document.getElementById('menu-icon-open');
         const iconClose = document.getElementById('menu-icon-close');
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            iconOpen.classList.toggle('hidden');
-            iconClose.classList.toggle('hidden');
-        });
-
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                iconOpen.classList.remove('hidden');
-                iconClose.classList.add('hidden');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (iconOpen) iconOpen.classList.toggle('hidden');
+                if (iconClose) iconClose.classList.toggle('hidden');
             });
-        });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    if (iconOpen) iconOpen.classList.remove('hidden');
+                    if (iconClose) iconClose.classList.add('hidden');
+                });
+            });
+        }
 
         // 3. Kaydırma Animasyonları
         const revealObserver = new IntersectionObserver((entries) => {
@@ -1029,6 +1141,84 @@
             formSuccess.classList.remove('hidden');
             contactForm.reset();
         });
+
+        // 7. Hero Otomatik Slayt Gösterisi (4 sn geçiş, oklar, noktalar ve pause-on-hover)
+        (function initHeroSlideshow() {
+            const container = document.getElementById('hero-slideshow');
+            if (!container) return;
+
+            const slides = container.querySelectorAll('.hero-slide');
+            const dotsContainer = document.getElementById('hero-dots');
+            const prevBtn = document.getElementById('hero-prev');
+            const nextBtn = document.getElementById('hero-next');
+
+            let currentIndex = 0;
+            let slideTimer = null;
+            const intervalMs = 4000;
+
+            // Nokta göstergelerini oluştur
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', `Slayt ${idx + 1}`);
+                dot.className = idx === 0
+                    ? 'h-2 w-7 rounded-full bg-tesaRed transition-all duration-300'
+                    : 'h-2 w-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-300';
+                dot.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    goToSlide(idx);
+                    resetTimer();
+                });
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = dotsContainer.querySelectorAll('button');
+
+            function goToSlide(index) {
+                slides[currentIndex].classList.remove('active');
+                dots[currentIndex].className = 'h-2 w-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-300';
+
+                currentIndex = (index + slides.length) % slides.length;
+
+                slides[currentIndex].classList.add('active');
+                dots[currentIndex].className = 'h-2 w-7 rounded-full bg-tesaRed transition-all duration-300';
+            }
+
+            function startTimer() {
+                stopTimer();
+                slideTimer = setInterval(() => goToSlide(currentIndex + 1), intervalMs);
+            }
+
+            function stopTimer() {
+                if (slideTimer) {
+                    clearInterval(slideTimer);
+                    slideTimer = null;
+                }
+            }
+
+            function resetTimer() {
+                stopTimer();
+                startTimer();
+            }
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(currentIndex - 1);
+                resetTimer();
+            });
+
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(currentIndex + 1);
+                resetTimer();
+            });
+
+            // Fare üzerine geldiğinde duraklat, çıkınca devam et
+            container.addEventListener('mouseenter', stopTimer);
+            container.addEventListener('mouseleave', startTimer);
+
+            startTimer();
+        })();
     </script>
 </body>
 </html>
